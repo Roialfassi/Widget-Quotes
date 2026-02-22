@@ -1,0 +1,21 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="quote-grad" x1="128" y1="160" x2="384" y2="352" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0d4ff"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="128" fill="url(#bg)"/>
+  <!-- Quote marks -->
+  <path d="M152 304c0-48 24-88 72-112l12 24c-32 20-44 44-44 68 0 4 0 8 2 12 6-4 14-8 24-8 26 0 44 20 44 44s-20 48-48 48c-36 0-62-28-62-76z" fill="url(#quote-grad)" opacity="0.95"/>
+  <path d="M288 304c0-48 24-88 72-112l12 24c-32 20-44 44-44 68 0 4 0 8 2 12 6-4 14-8 24-8 26 0 44 20 44 44s-20 48-48 48c-36 0-62-28-62-76z" fill="url(#quote-grad)" opacity="0.95"/>
+  <!-- Decorative dots -->
+  <circle cx="128" cy="144" r="12" fill="white" opacity="0.3"/>
+  <circle cx="384" cy="144" r="8" fill="white" opacity="0.2"/>
+  <circle cx="168" cy="168" r="6" fill="white" opacity="0.15"/>
+</svg>
