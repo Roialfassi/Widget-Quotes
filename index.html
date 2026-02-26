@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-accent="purple">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#1a1a2e" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f8f5ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#fef7ff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Beautiful daily quotes widget for your Android phone">
@@ -13,55 +12,117 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <title>Widget Quotes</title>
 </head>
 <body>
+  <!-- Onboarding -->
+  <div id="onboarding" class="onboarding" style="display:none;">
+    <div class="onboarding-slides" id="onboardingSlides">
+      <div class="onboarding-slide" data-slide="0">
+        <div class="onboarding-visual">
+          <div class="ob-floating-quotes">
+            <div class="ob-float ob-float-1">"</div>
+            <div class="ob-float ob-float-2">"</div>
+            <div class="ob-float ob-float-3">"</div>
+          </div>
+          <div class="ob-icon-wrap">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="80" height="80" rx="20" fill="url(#ob-grad)"/>
+              <path d="M26 46c0-6.6 5.4-12 12-12V28c-9.9 0-18 8.1-18 18h6zm6-3c1.65 0 3-1.35 3-3s-1.35-3-3-3-3 1.35-3 3 1.35 3 3 3zm12-9v6c6.6 0 12 5.4 12 12h6c0-9.9-8.1-18-18-18zm0 12c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z" fill="rgba(255,255,255,0.95)"/>
+              <defs><linearGradient id="ob-grad" x1="0" y1="0" x2="80" y2="80"><stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-end)"/></linearGradient></defs>
+            </svg>
+          </div>
+        </div>
+        <h2 class="ob-title">Welcome to<br><span>Widget Quotes</span></h2>
+        <p class="ob-desc">Your daily dose of wisdom, motivation, and inspiration — beautifully delivered.</p>
+      </div>
+      <div class="onboarding-slide" data-slide="1">
+        <div class="onboarding-visual">
+          <div class="ob-card-stack">
+            <div class="ob-card ob-card-3"></div>
+            <div class="ob-card ob-card-2"></div>
+            <div class="ob-card ob-card-1">
+              <span class="ob-card-quote">"The only way to do great work is to love what you do."</span>
+              <span class="ob-card-author">Steve Jobs</span>
+            </div>
+          </div>
+        </div>
+        <h2 class="ob-title">Discover &<br><span>Save Quotes</span></h2>
+        <p class="ob-desc">Browse 150+ handpicked quotes. Swipe for new ones, tap the heart to save your favorites.</p>
+      </div>
+      <div class="onboarding-slide" data-slide="2">
+        <div class="onboarding-visual">
+          <div class="ob-widget-demo">
+            <div class="ob-widget">
+              <div class="ob-widget-inner">
+                <p>"Believe you can and you're halfway there."</p>
+                <span>Theodore Roosevelt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h2 class="ob-title">Your Personal<br><span>Quote Widget</span></h2>
+        <p class="ob-desc">Create beautiful quote widgets. Long-press any quote to generate a widget you can screenshot for your home screen.</p>
+      </div>
+    </div>
+    <div class="onboarding-footer">
+      <div class="ob-dots" id="obDots">
+        <span class="ob-dot active"></span>
+        <span class="ob-dot"></span>
+        <span class="ob-dot"></span>
+      </div>
+      <button class="ob-next-btn" id="obNextBtn">
+        <span id="obNextText">Next</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
   <!-- Splash Screen -->
   <div id="splash" class="splash" aria-hidden="true">
     <div class="splash-content">
       <div class="splash-icon">
         <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="80" height="80" rx="20" fill="url(#splash-grad)"/>
-          <path d="M24 48c0-8.8 7.2-16 16-16V24c-13.3 0-24 10.7-24 24h8zm8-4c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm16-12v8c8.8 0 16 7.2 16 16h8c0-13.3-10.7-24-24-24zm0 16c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z" fill="rgba(255,255,255,0.95)"/>
-          <defs>
-            <linearGradient id="splash-grad" x1="0" y1="0" x2="80" y2="80">
-              <stop stop-color="#7c3aed"/>
-              <stop offset="1" stop-color="#2563eb"/>
-            </linearGradient>
-          </defs>
+          <path d="M26 46c0-6.6 5.4-12 12-12V28c-9.9 0-18 8.1-18 18h6zm6-3c1.65 0 3-1.35 3-3s-1.35-3-3-3-3 1.35-3 3 1.35 3 3 3zm12-9v6c6.6 0 12 5.4 12 12h6c0-9.9-8.1-18-18-18zm0 12c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z" fill="rgba(255,255,255,0.95)"/>
+          <defs><linearGradient id="splash-grad" x1="0" y1="0" x2="80" y2="80"><stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-end)"/></linearGradient></defs>
         </svg>
       </div>
       <h1 class="splash-title">Widget Quotes</h1>
       <p class="splash-subtitle">Daily inspiration</p>
+      <div class="splash-loader"><div class="splash-loader-bar"></div></div>
     </div>
   </div>
 
+  <!-- Confetti Canvas -->
+  <canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+
   <!-- Main App -->
   <div id="app" class="app">
-    <!-- Status Bar Spacer -->
     <div class="status-bar-spacer"></div>
 
     <!-- Header -->
-    <header class="header">
+    <header class="header" id="header">
       <div class="header-left">
-        <h1 class="header-title">Widget Quotes</h1>
+        <p class="header-greeting" id="greeting"></p>
+        <div class="header-title-row">
+          <h1 class="header-title">Widget Quotes</h1>
+          <div class="streak-badge" id="streakBadge" style="display:none;">
+            <span class="streak-flame">&#x1F525;</span>
+            <span class="streak-count" id="streakCount">0</span>
+          </div>
+        </div>
         <p class="header-subtitle" id="dateDisplay"></p>
       </div>
       <div class="header-right">
         <button class="icon-btn" id="searchBtn" aria-label="Search quotes">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
-          <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-          <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
+          <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </header>
@@ -69,64 +130,84 @@
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay">
       <div class="search-bar">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="searchInput" placeholder="Search quotes or authors..." autocomplete="off">
         <button class="search-close" id="searchClose" aria-label="Close search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="search-results" id="searchResults"></div>
     </div>
 
+    <!-- Pull to Refresh Indicator -->
+    <div class="pull-indicator" id="pullIndicator">
+      <svg class="pull-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      <span class="pull-text">Pull to refresh</span>
+    </div>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stat-item">
+        <span class="stat-number" id="statQuotesRead">0</span>
+        <span class="stat-label">Viewed</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" id="statFavorites">0</span>
+        <span class="stat-label">Favorites</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" id="statStreak">0</span>
+        <span class="stat-label">Day Streak</span>
+      </div>
+    </section>
+
     <!-- Featured Quote Card -->
     <section class="featured-section">
       <div class="featured-card" id="featuredCard">
         <div class="featured-gradient"></div>
+        <div class="featured-particles" id="featuredParticles"></div>
         <div class="featured-content">
           <div class="featured-label">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-            </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
             Quote of the Day
           </div>
+          <div class="featured-quote-mark">"</div>
           <blockquote class="featured-quote" id="featuredQuote"></blockquote>
           <cite class="featured-author" id="featuredAuthor"></cite>
+          <p class="featured-hint">Swipe or tap refresh for a new quote</p>
         </div>
         <div class="featured-actions">
           <button class="action-btn" id="favoriteBtn" aria-label="Favorite">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </button>
           <button class="action-btn" id="shareBtn" aria-label="Share">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
           <button class="action-btn" id="copyBtn" aria-label="Copy">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button class="action-btn" id="widgetBtn" aria-label="Widget preview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           </button>
           <button class="action-btn" id="refreshBtn" aria-label="New quote">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
         </div>
       </div>
     </section>
 
+    <!-- Collections (Horizontal Scroll) -->
+    <section class="collections-section" id="collectionsSection">
+      <h2 class="section-title">Collections</h2>
+      <div class="collections-scroll" id="collectionsScroll"></div>
+    </section>
+
     <!-- Category Chips -->
     <section class="categories-section">
       <h2 class="section-title">Categories</h2>
-      <div class="category-chips" id="categoryChips">
-        <!-- Populated by JS -->
-      </div>
+      <div class="category-chips" id="categoryChips"></div>
     </section>
 
     <!-- Quotes Grid -->
@@ -134,16 +215,14 @@
       <div class="section-header">
         <h2 class="section-title" id="quotesTitle">All Quotes</h2>
         <button class="text-btn" id="shuffleBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
           Shuffle
         </button>
       </div>
-      <div class="quotes-grid" id="quotesGrid">
-        <!-- Populated by JS -->
-      </div>
+      <div class="quotes-grid" id="quotesGrid"></div>
     </section>
+
+    <!-- Explore Section (injected by JS) -->
 
     <!-- Favorites Section -->
     <section class="favorites-section" id="favoritesSection" style="display:none;">
@@ -151,147 +230,153 @@
         <h2 class="section-title">Your Favorites</h2>
         <span class="badge" id="favCount">0</span>
       </div>
-      <div class="favorites-list" id="favoritesList">
-        <!-- Populated by JS -->
-      </div>
+      <div class="favorites-list" id="favoritesList"></div>
     </section>
-
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="home" aria-label="Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-        <span>Home</span>
-      </button>
-      <button class="nav-item" data-tab="explore" aria-label="Explore">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
-        </svg>
-        <span>Explore</span>
-      </button>
-      <button class="nav-item" data-tab="favorites" aria-label="Favorites">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-        </svg>
-        <span>Favorites</span>
-        <span class="nav-badge" id="navFavBadge" style="display:none;"></span>
-      </button>
-      <button class="nav-item" data-tab="settings" aria-label="Settings">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-        <span>Settings</span>
-      </button>
-    </nav>
 
     <!-- Settings Panel -->
     <div class="settings-panel" id="settingsPanel" style="display:none;">
-      <div class="settings-header">
-        <h2>Settings</h2>
-      </div>
+      <div class="settings-header"><h2>Settings</h2></div>
       <div class="settings-group">
         <h3 class="settings-group-title">Appearance</h3>
         <div class="setting-item">
-          <div class="setting-info">
-            <span class="setting-label">Dark Mode</span>
-            <span class="setting-desc">Switch between light and dark themes</span>
-          </div>
-          <label class="toggle">
-            <input type="checkbox" id="darkModeToggle">
-            <span class="toggle-slider"></span>
-          </label>
+          <div class="setting-info"><span class="setting-label">Dark Mode</span><span class="setting-desc">Switch between light and dark themes</span></div>
+          <label class="toggle"><input type="checkbox" id="darkModeToggle"><span class="toggle-slider"></span></label>
         </div>
         <div class="setting-item">
-          <div class="setting-info">
-            <span class="setting-label">Font Size</span>
-            <span class="setting-desc">Adjust the quote text size</span>
+          <div class="setting-info"><span class="setting-label">Accent Color</span><span class="setting-desc">Choose your theme color</span></div>
+          <div class="color-picker" id="colorPicker">
+            <button class="color-dot active" data-accent="purple" style="--dot-color: #7c3aed" aria-label="Purple"></button>
+            <button class="color-dot" data-accent="blue" style="--dot-color: #2563eb" aria-label="Blue"></button>
+            <button class="color-dot" data-accent="teal" style="--dot-color: #0d9488" aria-label="Teal"></button>
+            <button class="color-dot" data-accent="rose" style="--dot-color: #e11d48" aria-label="Rose"></button>
+            <button class="color-dot" data-accent="amber" style="--dot-color: #d97706" aria-label="Amber"></button>
           </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info"><span class="setting-label">Font Size</span><span class="setting-desc">Adjust the quote text size</span></div>
           <div class="font-size-controls">
-            <button class="size-btn" id="fontDecrease" aria-label="Decrease font size">A-</button>
+            <button class="size-btn" id="fontDecrease" aria-label="Decrease font">A-</button>
             <span class="size-value" id="fontSizeValue">Medium</span>
-            <button class="size-btn" id="fontIncrease" aria-label="Increase font size">A+</button>
+            <button class="size-btn" id="fontIncrease" aria-label="Increase font">A+</button>
           </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info"><span class="setting-label">Reduce Motion</span><span class="setting-desc">Minimize animations</span></div>
+          <label class="toggle"><input type="checkbox" id="reduceMotionToggle"><span class="toggle-slider"></span></label>
         </div>
       </div>
       <div class="settings-group">
         <h3 class="settings-group-title">Notifications</h3>
         <div class="setting-item">
-          <div class="setting-info">
-            <span class="setting-label">Daily Quote</span>
-            <span class="setting-desc">Get a new quote every morning</span>
-          </div>
-          <label class="toggle">
-            <input type="checkbox" id="dailyNotifToggle">
-            <span class="toggle-slider"></span>
-          </label>
+          <div class="setting-info"><span class="setting-label">Daily Quote</span><span class="setting-desc">Get a new quote every morning</span></div>
+          <label class="toggle"><input type="checkbox" id="dailyNotifToggle"><span class="toggle-slider"></span></label>
         </div>
       </div>
       <div class="settings-group">
         <h3 class="settings-group-title">Data</h3>
         <div class="setting-item clickable" id="exportFavorites">
-          <div class="setting-info">
-            <span class="setting-label">Export Favorites</span>
-            <span class="setting-desc">Save your favorites as text</span>
-          </div>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
+          <div class="setting-info"><span class="setting-label">Export Favorites</span><span class="setting-desc">Save your favorites as text</span></div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
         <div class="setting-item clickable" id="clearData">
-          <div class="setting-info">
-            <span class="setting-label">Clear All Data</span>
-            <span class="setting-desc">Reset favorites and preferences</span>
-          </div>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
+          <div class="setting-info"><span class="setting-label">Clear All Data</span><span class="setting-desc">Reset favorites and preferences</span></div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
       </div>
       <div class="settings-footer">
-        <p>Widget Quotes v1.0</p>
-        <p>Made with care for Android</p>
+        <p>Widget Quotes v2.0</p>
+        <p>Crafted with care for Android</p>
       </div>
     </div>
 
-    <!-- Toast Notification -->
+    <!-- Widget Preview Modal -->
+    <div class="widget-overlay" id="widgetOverlay">
+      <div class="widget-modal">
+        <div class="widget-modal-header">
+          <h3>Widget Preview</h3>
+          <button class="modal-close" id="widgetClose" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <p class="widget-hint">Screenshot this to use as your home screen widget</p>
+        <div class="widget-styles" id="widgetStyles">
+          <button class="widget-style-btn active" data-style="glass">Glass</button>
+          <button class="widget-style-btn" data-style="solid">Solid</button>
+          <button class="widget-style-btn" data-style="minimal">Minimal</button>
+          <button class="widget-style-btn" data-style="gradient">Gradient</button>
+        </div>
+        <div class="widget-preview-wrap">
+          <div class="widget-preview" id="widgetPreview">
+            <div class="widget-preview-inner">
+              <p class="widget-quote" id="widgetQuote"></p>
+              <span class="widget-author" id="widgetAuthor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-tab="home" aria-label="Home">
+        <div class="nav-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="explore" aria-label="Explore">
+        <div class="nav-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </div>
+        <span>Explore</span>
+      </button>
+      <button class="nav-item" data-tab="favorites" aria-label="Favorites">
+        <div class="nav-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <span>Favorites</span>
+        <span class="nav-badge" id="navFavBadge" style="display:none;"></span>
+      </button>
+      <button class="nav-item" data-tab="settings" aria-label="Settings">
+        <div class="nav-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
     <div class="toast" id="toast" aria-live="polite"></div>
 
     <!-- Quote Detail Modal -->
     <div class="modal-overlay" id="modalOverlay">
       <div class="modal" id="quoteModal">
+        <div class="modal-handle"></div>
         <button class="modal-close" id="modalClose" aria-label="Close">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
+        <div class="modal-gradient-bar"></div>
         <div class="modal-body">
-          <div class="modal-quote-mark">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" opacity="0.15">
-              <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
-            </svg>
-          </div>
+          <div class="modal-quote-mark">"</div>
           <blockquote class="modal-quote" id="modalQuote"></blockquote>
           <cite class="modal-author" id="modalAuthor"></cite>
           <span class="modal-category" id="modalCategory"></span>
         </div>
         <div class="modal-actions">
           <button class="modal-action-btn" id="modalFavorite">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             <span>Favorite</span>
           </button>
+          <button class="modal-action-btn" id="modalWidget">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Widget</span>
+          </button>
           <button class="modal-action-btn" id="modalShare">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             <span>Share</span>
           </button>
           <button class="modal-action-btn" id="modalCopy">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span>Copy</span>
           </button>
         </div>

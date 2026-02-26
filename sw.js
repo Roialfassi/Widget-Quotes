@@ -2,7 +2,7 @@
 // Widget Quotes — Service Worker (Offline-first)
 // ============================================
 
-const CACHE_NAME = 'widget-quotes-v1';
+const CACHE_NAME = 'widget-quotes-v2';
 const ASSETS = [
   '/',
   '/index.html',
